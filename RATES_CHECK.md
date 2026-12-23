@@ -1,0 +1,1 @@
+vendor/lbiz-labor-docs-bot/RATES_CHECK.md

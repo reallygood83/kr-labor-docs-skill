@@ -1,0 +1,1 @@
+vendor/lbiz-labor-docs-bot/OTHER_DOCS.md
