@@ -36,7 +36,7 @@ metadata:
 
 - **주민등록번호 전체는 받지 않는다 → 생년월일만.** 들어오면 도구가 서류를 만들지 않는다(`Blocked`, `SENSITIVE_RRN`). "생년월일만 알려 주세요"라고 다시 받는다.
 - **비밀번호·보안카드·로그인 정보·계좌번호는 받지 않는다.** 계약서에 계좌번호를 쓰지 않는다.
-- 입력 JSON 모양은 `samples/*.json`(가짜 값)을 본뜬다.
+- 입력 JSON 모양은 `vendor/lbiz-labor-docs-bot/samples/*.json`(가짜 값)을 본뜬다.
 - 만든 파일(DOCX·PDF·PNG·점검결과.json)과 입력 JSON은 사용자에게 전달한 뒤 **즉시 지운다**: `rm -rf ~/nomu-tool/out/<이번 작업>`.
 - 근로자 개인정보는 기억·파일에 장기 저장하지 않는다. 남겨도 되는 것은 사업장 기본정보(사업장 이름, 대표자, 5인 이상 여부, 주소, 전화번호)뿐이다.
 
@@ -75,7 +75,7 @@ metadata:
 ## 4. CLI 실행과 결과 처리
 
 도구 위치: `~/nomu-tool` (없으면 [scripts/install_nomu_tool.sh](scripts/install_nomu_tool.sh)로 설치).
-이 저장소를 통째로 받은 경우 저장소 루트에 같은 도구(v1.3)가 들어 있으므로 거기서 바로 실행해도 된다.
+이 저장소를 통째로 받은 경우 `vendor/lbiz-labor-docs-bot/`에 같은 도구(v1.3)가 들어 있으므로 `cd <이 저장소>/vendor/lbiz-labor-docs-bot` 후 바로 실행해도 된다.
 
 ```bash
 cd ~/nomu-tool
@@ -83,7 +83,7 @@ python3 -m nomudocs check 입력.json                 # 점검만 (빈칸·최�
 python3 -m nomudocs make  입력.json out/작업이름     # DOCX + PDF + PNG + 점검결과.json
 ```
 
-- 입력 JSON은 저장소 루트의 `samples/<doc>.json` 모양을 그대로 본떠 값만 바꾼다.
+- 입력 JSON은 도구 폴더의 `samples/<doc>.json` 모양을 그대로 본떠 값만 바꾼다.
 - 점검 등급:
   - `missing`(빈칸) · `error`(법정 최저선 아래·금지 조항): 먼저 쉬운 말로 알려 주고 고칠지 묻는다.
   - `warn`(다시 보기): 그대로 전하고 확인을 받는다. 통상임금 확인 알림(`ORDINARY_WAGE_CHECK`)도 여기에 해당한다.
@@ -112,7 +112,8 @@ python3 -m nomudocs make  입력.json out/작업이름     # DOCX + PDF + PNG + 
 ## 6. 무결성 확인과 도구 없이 만들기
 
 ```bash
-cd ~/nomu-tool && sha256sum -c MANIFEST.txt
+cd ~/nomu-tool && sha256sum -c MANIFEST.txt                          # 설치 스크립트로 받은 도구
+cd <이 저장소>/vendor/lbiz-labor-docs-bot && sha256sum -c MANIFEST.txt  # 이 저장소에 들어 있는 도구
 ```
 
 - 값이 다르거나 도구를 쓸 수 없으면 그 도구를 쓰지 않는다.
@@ -124,7 +125,7 @@ cd ~/nomu-tool && sha256sum -c MANIFEST.txt
 - [references/workflow-rules.md](references/workflow-rules.md) — 서류 8종별 받을 항목, JSON 키, 독소조항 점검, 기준값·연도 규칙
 - [references/install-and-update.md](references/install-and-update.md) — 필요한 프로그램, 설치·업데이트 절차, 무결성 확인, 선택형 법령 조회 연결
 - [scripts/install_nomu_tool.sh](scripts/install_nomu_tool.sh) — `~/nomu-tool` 설치·안전 업데이트 스크립트(검사·시험 통과 때만 교체)
-- 저장소 루트: `samples/`(입력 견본), `RATES_CHECK.md`(기준값 교차확인표), `OTHER_DOCS.md`, `docs/bot-instructions-draft/`(원작자 봇 지침 초안)
+- `vendor/lbiz-labor-docs-bot/`: `samples/`(입력 견본), `RATES_CHECK.md`(기준값 교차확인표), `OTHER_DOCS.md`, `docs/bot-instructions-draft/`(원작자 봇 지침 초안)
 
 ---
 

@@ -1,1 +1,0 @@
-vendor/lbiz-labor-docs-bot/make_samples.py

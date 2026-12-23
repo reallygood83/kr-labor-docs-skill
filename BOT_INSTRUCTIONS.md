@@ -1,1 +1,0 @@
-vendor/lbiz-labor-docs-bot/BOT_INSTRUCTIONS.md

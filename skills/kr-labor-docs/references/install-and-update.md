@@ -23,9 +23,9 @@ sudo apt-get install -y nodejs libreoffice fonts-noto-cjk poppler-utils git curl
 
 ## 2. 이 저장소에 들어 있는 도구 쓰기
 
-이 저장소는 원본 도구 v1.3을 그대로 함께 담고 있다(루트의 `nomudocs/`, `engine/`, `render/`, `samples/`, `tests/`).
+이 저장소는 원본 도구 v1.3을 수정 없이 함께 담고 있다(`vendor/lbiz-labor-docs-bot/`의 `nomudocs/`, `engine/`, `render/`, `samples/`, `tests/`).
 ```bash
-cd <이 저장소>
+cd <이 저장소>/vendor/lbiz-labor-docs-bot
 sha256sum -c MANIFEST.txt
 python3 -m unittest discover -s tests
 python3 -m nomudocs check samples/contract_regular.json
